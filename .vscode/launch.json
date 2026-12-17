@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // F5：先自动编译调试版（-g3 -O0），再用 gdb 调试当前文件
+      // 输入在集成终端里敲，和平时运行一样
+      "name": "🐞 调试(当前文件)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${fileDirname}\\${fileBasenameNoExtension}.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${fileDirname}",
+      "environment": [],
+      "externalConsole": false,
+      "console": "integratedTerminal",
+      "MIMode": "gdb",
+      "miDebuggerPath": "D:\\dev\\msys2x86_64_2026110\\ucrt64\\bin\\gdb.exe",
+      "setupCommands": [
+        { "description": "开启 STL 美化打印", "text": "-enable-pretty-printing", "ignoreFailures": true },
+        { "description": "打印 200 个元素", "text": "-gdb-set print elements 200", "ignoreFailures": true },
+        { "description": "不折叠重复元素", "text": "-gdb-set print repeats 0", "ignoreFailures": true }
+      ],
+      "preLaunchTask": "🐞 编译(调试版)"
+    },
+    {
+      // Ctrl+F5：只编译（-O2）然后在终端里跑一遍，不进断点
+      "name": "▶ 运行(不调试，当前文件)",
+      "type": "cppdbg",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${fileDirname}\\${fileBasenameNoExtension}.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${fileDirname}",
+      "environment": [],
+      "externalConsole": false,
+      "console": "integratedTerminal",
+      "MIMode": "gdb",
+      "miDebuggerPath": "D:\\dev\\msys2x86_64_2026110\\ucrt64\\bin\\gdb.exe",
+      "preLaunchTask": "🔨 仅编译(当前文件)"
+    }
+  ]
+}

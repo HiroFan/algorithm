@@ -1,0 +1,20 @@
+# C++
+*.exe
+*.o
+*.a
+*.so
+*.dll
+*.out
+
+# vscode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# log
+*.log
