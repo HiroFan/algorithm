@@ -1,47 +1,72 @@
 #include <iostream>
+#include <queue>
+#include <cstring>
 using namespace std;
 
-const int N = 10;
-int path[N];       // path[row] = col，row从1~6
-bool col[N], dg[2*N], udg[2*N];
-int cnt = 0;
+const int INF = 0x3f3f3f3f;
+const int MAX = 305;
+int hurt[MAX][MAX];
+int vis[MAX][MAX];
+int dx[] = {0, 0, 1, -1};
+int dy[] = {1, -1, 0, 0};
 
-void dfs(int row)
+struct Node
 {
-    if(row > 6)
-    {
-        cnt++;
-        if(cnt <=3)
-        {
-            for(int i=1;i<=6;i++)
-            {
-                cout << path[i];
-                if(i<6) cout << " ";
-            }
-            cout << endl;
-        }
-        return;
-    }
-    // 列从小到大枚举，保证字典序
-    for(int c=1;c<=6;c++)
-    {
-        if(!col[c] && !dg[row - c + 6] && !udg[row + c])
-        {
-            col[c] = true;
-            dg[row - c + 6] = true;
-            udg[row + c] = true;
-            path[row] = c;
-            dfs(row+1);
-            col[c] = false;
-            dg[row - c + 6] = false;
-            udg[row + c] = false;
-        }
-    }
-}
+  int x, y, t;
+};
 
 int main()
 {
-    dfs(1);
-    cout << cnt << endl;
-    return 0;
+  memset(hurt, 0x3f, sizeof(hurt));
+  int M;
+  cin >> M;
+  for (int i = 0; i < M; i++)
+  {
+    int x, y, t;
+    cin >> x >> y >> t;
+    // 自己 + 四个相邻
+    for (int d = 0; d < 5; d++)
+    {
+      int nx = x + dx[d];
+      int ny = y + dy[d];
+      if (nx >= 0 && ny >= 0)
+      {
+        if (t < hurt[nx][ny])
+          hurt[nx][ny] = t;
+      }
+    }
+  }
+
+  queue<Node> q;
+  memset(vis, 0, sizeof(vis));
+  q.push({0, 0, 0});
+  vis[0][0] = 1;
+
+  while (!q.empty())
+  {
+    Node cur = q.front();
+    q.pop();
+    int x = cur.x, y = cur.y, t = cur.t;
+
+    // 永远不会被砸，安全点
+    if (hurt[x][y] == INF)
+    {
+      cout << t << endl;
+      return 0;
+    }
+
+    for (int d = 0; d < 4; d++)
+    {
+      int nx = x + dx[d];
+      int ny = y + dy[d];
+      int nt = t + 1;
+      if (nx >= 0 && ny >= 0 && !vis[nx][ny] && nt < hurt[nx][ny])
+      {
+        vis[nx][ny] = 1;
+        q.push({nx, ny, nt});
+      }
+    }
+  }
+  cout << -1 << endl;
+  return 0;
 }
