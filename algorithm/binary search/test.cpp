@@ -1,72 +1,51 @@
-#include <iostream>
-#include <queue>
-#include <cstring>
+#include <bits/stdc++.h>
 using namespace std;
 
+const int MAXN = 15;
 const int INF = 0x3f3f3f3f;
-const int MAX = 305;
-int hurt[MAX][MAX];
-int vis[MAX][MAX];
-int dx[] = {0, 0, 1, -1};
-int dy[] = {1, -1, 0, 0};
 
-struct Node
-{
-  int x, y, t;
-};
+int n;
+int s[MAXN], b[MAXN];
+
+/* 枚举所有非空子集，返回最小绝对差 */
+int solve();
 
 int main()
 {
-  memset(hurt, 0x3f, sizeof(hurt));
-  int M;
-  cin >> M;
-  for (int i = 0; i < M; i++)
+  ios::sync_with_stdio(false);
+  cin.tie(nullptr);
+
+  cin >> n;
+  for (int i = 0; i < n; ++i)
   {
-    int x, y, t;
-    cin >> x >> y >> t;
-    // 自己 + 四个相邻
-    for (int d = 0; d < 5; d++)
-    {
-      int nx = x + dx[d];
-      int ny = y + dy[d];
-      if (nx >= 0 && ny >= 0)
-      {
-        if (t < hurt[nx][ny])
-          hurt[nx][ny] = t;
-      }
-    }
+    cin >> s[i] >> b[i];
   }
 
-  queue<Node> q;
-  memset(vis, 0, sizeof(vis));
-  q.push({0, 0, 0});
-  vis[0][0] = 1;
-
-  while (!q.empty())
-  {
-    Node cur = q.front();
-    q.pop();
-    int x = cur.x, y = cur.y, t = cur.t;
-
-    // 永远不会被砸，安全点
-    if (hurt[x][y] == INF)
-    {
-      cout << t << endl;
-      return 0;
-    }
-
-    for (int d = 0; d < 4; d++)
-    {
-      int nx = x + dx[d];
-      int ny = y + dy[d];
-      int nt = t + 1;
-      if (nx >= 0 && ny >= 0 && !vis[nx][ny] && nt < hurt[nx][ny])
-      {
-        vis[nx][ny] = 1;
-        q.push({nx, ny, nt});
-      }
-    }
-  }
-  cout << -1 << endl;
+  cout << solve() << "\n";
   return 0;
+}
+
+int solve()
+{
+  int ans = INF;
+
+  // mask 表示选取方案，mask = 0 表示什么都不选，不合法，故从 1 开始
+  for (int mask = 1; mask < (1 << n); ++mask)
+  {
+    long long prod = 1; // 酸度：乘积
+    long long sum = 0;  // 苦度：求和
+
+    for (int i = 0; i < n; ++i)
+    {
+      if (mask >> i & 1)
+      {
+        prod *= s[i];
+        sum += b[i];
+      }
+    }
+
+    ans = min(ans, (int)llabs(prod - sum));
+  }
+
+  return ans;
 }
